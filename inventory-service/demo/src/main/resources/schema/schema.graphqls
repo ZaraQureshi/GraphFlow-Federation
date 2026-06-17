@@ -1,0 +1,17 @@
+extend schema
+  @link(url: "https://specs.apollo.dev/federation/v2.3", import: ["@key"])
+
+type Query {
+  product(sku: ID!): Product
+  products(skus: [ID!]!): [Product!]!
+  inventory(sku: ID!): Int!
+}
+
+type Product @key(fields: "sku") {
+  sku: ID!
+  name: String!
+  description: String
+  price: Float!
+  stock: Int!
+  warehouse: String!
+}
