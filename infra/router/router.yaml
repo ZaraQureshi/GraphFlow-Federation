@@ -1,0 +1,40 @@
+# router.yaml
+supergraph:
+    listen: 0.0.0.0:4000
+
+
+health_check:
+  listen: 0.0.0.0:8088
+
+sandbox:
+  enabled: true
+homepage:
+  enabled: true
+# # 1. TELEMETRY: Expose native Prometheus metrics from the Rust gateway
+# telemetry:
+#   metrics:
+#     prometheus:
+#       enabled: true
+#       listen: 0.0.0.0:4001 # Exposes router metrics on port 4001
+
+# # 2. RATE LIMITING: Use Redis to track connections per client IP
+# plugins:
+#   experimental.rate_limiting:
+#     enabled: true
+#     redis:
+#       urls: ["redis://redis:6379"]
+#     limit_by:
+#       header: "X-Client-IP" # Or use jwt / standard ip fallback
+#     capacity: 10            # Token bucket size
+#     rate: "1s"              # Refill interval token rate
+
+# # 3. DEMAND CONTROL: Block deep, heavy, or malicious queries instantly
+# traffic_shaping:
+#   router:
+#     timeout: 5s
+# security:
+#   limits:
+#     max_depth: 5           # Rejects deeply nested queries
+#     max_height: 10
+#     parser:
+#       max_tokens: 1000

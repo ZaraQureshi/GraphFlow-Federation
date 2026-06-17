@@ -1,0 +1,12 @@
+# federation_version: =2.3
+
+subgraphs:
+  inventory:
+    routing_url: http://localhost:8081/graphql
+    schema:
+      file: ../../inventory-service/demo/src/main/resources/schema/schema.graphqls  
+
+  order:
+    routing_url: http://localhost:8082/graphql
+    schema:
+      file: ../../demo/src/main/resources/schema/schema.graphqls
