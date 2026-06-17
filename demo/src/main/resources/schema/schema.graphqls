@@ -1,0 +1,30 @@
+extend schema
+  @link(url: "https://specs.apollo.dev/federation/v2.3", import: ["@key"])
+
+type Query {
+  order(id: ID!): Order
+  orders(customerId: ID!): [Order!]!
+}
+
+type Order @key(fields: "id") {
+  id: ID!
+  customerId: ID!
+  status: OrderStatus!
+  total: Float!
+  items: [OrderItem!]!
+  createdAt: String!
+}
+
+type OrderItem {
+  productId: ID!
+  quantity: Int!
+  price: Float!
+}
+
+enum OrderStatus {
+  PENDING
+  PROCESSING
+  SHIPPED
+  DELIVERED
+  CANCELLED
+}
